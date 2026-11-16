@@ -1,12 +1,14 @@
 /*
 LeetCode 457 = https://leetcode.com/problems/circular-array-loop/
 Date = 19-May-2026
-RevisedDate = NA
+RevisedDate = 16-Nov-2026
 Solution = Referanced
-TC = 
-SC = 
+TC = O (N)
+SC = O (N)
 Failed Case:
-1) Many times faced runtime issue index out of bound acces.
+1) Arr [] = {2, 2, 3, 1}; //This kind of cycle is also allowed.
+
+2) Many times faced runtime issue index out of bound acces.
 This was due to I was using output of nums.size() directly in getNextIndex().
 Now to avoid this I store it in int iSize variable. Since nums.size() returns
 size_t datatype it causes problem when used with int with -ve index.
@@ -33,7 +35,7 @@ class Solution
 
 public:
     bool circularArrayLoop(vector<int>& nums) 
-    { 
+    {
         vector<bool> bVisited(nums.size(), false);
         int iFast = 0, iSlow = 0;
         for (int i=0; i<nums.size(); ++i)
