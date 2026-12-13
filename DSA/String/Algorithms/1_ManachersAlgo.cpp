@@ -31,7 +31,8 @@ public:
         string sTrans = stringTransform(s);
         vector<int> vPal(sTrans.size(), 0);
 
-        int iCenter = 0, iRight = 0;
+        /*Center and Right are most IMP values. Center is a center of right most pallindrome and right is a */
+        int iCenter = 0, iRight = 0; 
         int iMax = INT_MIN, iCidx = 0;
 
         for (int i=0; i<sTrans.size(); ++i)

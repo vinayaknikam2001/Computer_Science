@@ -1,10 +1,11 @@
 /*
 LeetCode 187 = https://leetcode.com/problems/repeated-dna-sequences/description/
 Date = 08-Jun-2026
-RevisedDate = NA
+RevisedDate = 13-Dec-2026
 Solution = RabinKarp Referanced (Problem Self)
 TC = 1) O(N*K)      2) O(N)
 SC = 
+
 
 
 
@@ -64,7 +65,7 @@ public:
 
         for (int i=1; (i+TEN-1) < iSize; ++i)
         {
-            iHash1 = (iHash1 - (lli)s[i-1] * POW1 % MOD1+ MOD1) % MOD1;
+            iHash1 = (iHash1 - (lli)s[i-1] * POW1 % MOD1+ MOD1) % MOD1; //Note: Here MOD1 is added to make sure that subtraction before is non -ve.
             iHash1 = (iHash1 * BASE1 + (lli)s[i+(TEN-1)]) % MOD1;
 
             auto itr = ump1.find(iHash1);

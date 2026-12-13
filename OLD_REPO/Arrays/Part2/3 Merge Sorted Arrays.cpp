@@ -4,6 +4,17 @@ using namespace std;
 // Brute-Force = self
 // Optimal = Referenced
 
+
+/*
+Why sorting here is difficult without using extra space ?
+Cosider below test case. While swaping we end up violating sorting order of arrays.
+2	1
+5	2
+8	6
+	7
+	9
+*/
+
 /*########################-------Brute-Force---------###############################*/
 
 /*

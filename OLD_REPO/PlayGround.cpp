@@ -1,60 +1,78 @@
 #include <bits/stdc++.h>
 using namespace std;
 typedef long long int lli;
-#define MIN_INT_32 -2147483648
-#define MAX_INT_32 2147483648-1
-#define DECIMAL 10
+typedef unsigned long long ull;
+
+
 class Solution 
 {
-public:
-    int myAtoi(string s) 
+
+private:
+
+    vector<int> buildLPS(string str)
     {
-        lli iNumber = 0;
-        bool bNoStart = false, bNegative = false;
-        short iCnt = 0;
-
-        for (int i=0; i<s.size(); ++i)
+        int iSize = str.size();
+        vector<int> vLPS(iSize, 0);
+        int i = 1, len = 0;
+        while (i < iSize)
         {
-            if ((s[i] == ' ' || s[i] == '0') && !bNoStart)
+            if (str[i] == str[len])
             {
-                bNoStart = (s[i] == '0');
-                continue;
+                vLPS[i] = ++len;
             }
-
-            if ((s[i] == '+' || s[i] == '-') && !bNoStart)
+            else
             {
-                bNegative = (s[i] == '-');
-                bNoStart = true;
-                continue;
+                len = (len != 0) ? vLPS[len-1] : 0;
             }
-
-            short iDigit = (s[i] - '0');
-            if (iDigit > 9 || iDigit < 0)
-            {
-                break;
-            }
-            cout << iCnt << endl;
-            if (iCnt > 11)
-            {
-                break;
-            }
-            iNumber = (iNumber * (lli)DECIMAL) + (lli)iDigit;
-            ++iCnt;
+            ++i;
         }
+        return std::move(vLPS);
+    }
 
-        iNumber = (bNegative) ? (-1 * iNumber) : iNumber;
-        cout << iNumber;
-        iNumber = max((lli)MIN_INT_32, iNumber);
-        iNumber = min((lli)MAX_INT_32, iNumber);
+public:
+    int strStr(string haystack, string needle) 
+    {
+        int iRes = -1;
+        vector<int> vLPS = buildLPS(needle);
+        int i = 0, j = 0 , iSize_H = haystack.size(), iSize_N = needle.size();
 
-        return iNumber;
+        while (j < iSize_H)
+        {
+            if (needle[i] == haystack[j])
+            {
+                ++i; ++j;
+            }
+
+            if (i == iSize_N)
+            {
+                iRes = j-iSize_N;
+                break;
+            }
+            else if (i < iSize_H && needle[i] != haystack[j])
+            {
+                if (i != 0)
+                {
+                    i = vLPS[i-1];
+                }
+                else
+                {
+                    ++j;
+                }
+            }
+        }
+        return iRes;
     }
 };
 
 
-int main ()
+/*
+a a b a a a c
+0 1 0 1 2 1 0
+*/
+int main () 
 {
+    string ndl = "aabaaac", hst = "aabaaabaaac";
     Solution s;
-    s.myAtoi("21474836460");
+    cout << s.strStr(hst, ndl);
     return 0;
 }
