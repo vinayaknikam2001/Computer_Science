@@ -1,7 +1,7 @@
 /*
 LeetCode 496 = https://leetcode.com/problems/next-greater-element-i/description/
 Date = 10-Jun-2026
-RevisedDate = NA
+RevisedDate = 16-Dec-2026
 Solution = Referanced
 TC = 
 SC = 

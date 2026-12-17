@@ -4,24 +4,62 @@ typedef long long int lli;
 typedef unsigned long long ull;
     
 
-struct CompareX {
-    bool operator()(const Point& a, const Point& b) const {
-        return a.x > b.x; // Returning 'true' means 'b' has higher priority than 'a'
+class Solution {
+public:
+    vector<int> nextGreaterElement(vector<int>& nums1, vector<int>& nums2) 
+    {
+        unordered_map<int, int> ump;
+        stack<int> stk;
+        for (int i=nums2.size()-1; i>=0; --i)
+        {
+            int iNGE = -1;
+            if (!stk.empty())
+            {
+                if (nums2[stk.top()] > nums2[i])
+                {
+                    iNGE = stk.top();
+                }
+                else
+                {
+                    while (!stk.empty() && nums2[i] > nums2[stk.top()])                    
+                    {
+                        stk.pop();
+                    }
+                    iNGE = (stk.empty()) ? -1 : stk.top();
+                }
+            }
+            ump.emplace(nums2[i], iNGE);
+            stk.push(i);
+        }
+
+        vector<int> vRes(nums1.size());
+        int i = 0;
+        for (auto iVal:nums1)
+        {
+            vRes[i++] = (ump[iVal] == -1) ? -1 : nums2[ump[iVal]];
+        }
+
+        return vRes;
     }
 };
 
-int main() {
-    std::vector<Point> vec = {{1, 5}, {3, 2}, {2, 8}};
-    // Vector sort needs standard < logic, so we reverse the condition for ascending:
-    std::sort(vec.begin(), vec.end(), [](const Point& a, const Point& b) {
-        return a.x < b.x; // Ascending: (1,5), (2,8), (3,2)
-    });
+/*
+ 
+2 5 1 3
+1  -1  3  -1
 
-    cout << "Vec: " << endl;
-        
 
-    // Priority Queue uses the Functor type:
-    std::priority_queue<Point, std::vector<Point>, CompareX> pq;
-    pq.push({1, 5}); pq.push({3, 2}); pq.push({2, 8});
-    // pq.top() will be {1, 5} (Min-heap based on x)
+[6,5,4,3,2,1,7]
+
+[1,3,5,2,4]
+
+*/
+
+int main() 
+{
+    Solution s;
+
+    vector<int> v1 = {1,3,5,2,4};
+    vector<int> v2 = {6,5,4,3,2,1,7};
+    s.nextGreaterElement(v1, v2);
 }
